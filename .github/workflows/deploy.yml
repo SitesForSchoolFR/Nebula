@@ -1,5 +1,3 @@
-# Publica o site estático no GitHub Pages (branch main).
-# Template oficial: actions/upload-pages-artifact + actions/deploy-pages.
 name: Deploy static site to Pages
 
 on:

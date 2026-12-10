@@ -1,66 +1,51 @@
-# ✦ NEBULA — Central de Jogos
+# The Consent Loop
 
-A recriação, em **GitHub Pages**, dos 5 links de jogos (WebSight / LinkDuper) — com uma interface **minimalista, limpa e leve**: zero frameworks, zero build, só HTML + CSS + JS puro.
+A pure static, single-page psychological horror game built with Three.js (`0.160.0`) and the Web Audio API. Every 3D prop, canvas texture, ambient pad, and positional sound effect is generated procedurally in code.
 
-**Site:** `https://sitesforschoolfr.github.io/Nebula/`
+## File Structure
 
-## O que tem no site
+- `index.html` — Single-page shell, import map for Three.js `0.160.0`, Google Fonts (`Inter`, `JetBrains Mono`), and clinical HUD/handoff overlays.
+- `style.css` — Layout and styling for the sterile initialization modal, bottom-left terminal (`380px × 40%`), top-right audit log (`260px × 30%`), centered consent button, progress bar (`300px × 8px`), and `.docx`-styled final handoff screen.
+- `main.js` — Game loop, `PointerLockControls`, AABB collision, `PACING` configuration, scripted set-piece state machine, and terminal command routing.
+- `scenes.js` — Hand-authored scene builders for the Entry/Starting Office and all five scripted set pieces (`corridorLoop`, `rearrangingRoom`, `delayedMirror`, `serverRoom`, `copyRoom`).
+- `geometry.js` — Procedural `THREE.Group` prop builders using Three.js primitives and `InstancedMesh` (mug, chair, desk, monitor, door with hinge pivot, fluorescent light, server rack with 23 instanced drives, lathe bathroom sink, exit sign, filing cabinet, sticky note, vending machine, concrete+scanline walls).
+- `textures.js` — Procedural `THREE.CanvasTexture` generators (`NearestFilter`, no mipmaps) for noise, scanlines, concrete, carpet, tiles, live monitor screens, exit signs, nameplates, sticky notes, and signage.
+- `audio.js` — Procedural `AudioEngine` using Web Audio API (`AudioContext`, `ConvolverNode` impulse responses, `PannerNode`, `rumble`, `whisper`, `creak`, `footstep`, `chimeCorrect`, `chimeWrong`, `dissonantHum`, `silenceCut`, `uiClick`, `uiType`, and the looping ambient pad with final handoff dissonance).
+- `ui.js` — Terminal parser, audit log recorder, consent button degradation mechanics, progress bar inversion, `silenceCut(1500)` critical message delivery, and final `.docx` handoff renderer.
+- `DESIGNER_NOTES.md` — Builder reference covering the three design pillars across all five set pieces.
 
-- **217 jogos** — todos os jogos dos 5 links, verificados um a um:
-  - biblioteca principal (Doom, GTA, Mario, FNAF, Half-Life, Moto X3M, 15 mods de Friday Night Funkin…)
-  - **GN-Math** — 8 jogos da v1 (Calculus, Geometry, Equations, Fractions) + **GN-Math 2.0**
-  - **DuckMath**
-  - escolhidos a mão e biblioteca externa (Axiom, Noah's Hub…)
-- **Paginação** — 24 jogos por página (fileiras e colunas); nada é carregado de uma vez
-- **Jogar em `about:blank`** — como no site original: cada jogo abre numa janela que **permanece** `about:blank` (a janela de jogo é escrita dentro dela)
-- **Espelhos (mirrors)** — botão 🔗 em cada card: vários CDNs/hosts do mesmo jogo (jsDelivr, githack, esm.sh, p5js, npm…) para quando a escola bloqueia um
-- **Tabela de downloads** — todos os 77 arquivos reais dos repositórios (jogos `.html`, zips, ROMs, parts), com tamanho e botão de download direto
-- **Mantle Launcher** (getmantle.pages.dev) — card com o site de download + 3 relays que abrem o Mantle no navegador
-- **Os 5 links originais** — seção dedicada com status (4 ativos, 1 offline)
-- **Partículas** — fundo estrelado animado em canvas (baixa / média / alta)
-- **Configurações** — partículas, densidade, cursor e movimento reduzido (salvos em `localStorage`)
-- **Cursor personalizado** — ponto no centro + círculo pequeno em volta, que segue o mouse suavemente com delay e animação
-- **Busca** — encontre qualquer jogo instantaneamente
-- **Palavra mágica** — digite `por favor` em qualquer lugar e veja o que acontece 🤫
+## Serving Locally
 
-## Estrutura
+Because the application uses ES modules and `importmap`, serve the directory over HTTP rather than opening `index.html` via `file://`:
 
-```
-index.html   → página única (hero, jogos paginados, downloads, links)
-style.css    → todo o visual (tema escuro, gradiente violeta/ciano)
-app.js       → dados dos jogos, paginação, partículas, cursor, configurações, espelhos, downloads
-images/      → as 130 capas, **hospedadas no próprio site** (o filtro da escola não intercepta; jsDelivr vira fallback)
+```bash
+python -m http.server 8000
 ```
 
-## Como funciona o "Jogar"
+Then open `http://localhost:8000` in Chrome, Edge, Firefox, or Safari.
 
-1. O site abre uma janela **`about:blank`** e escreve a **janela de jogo do NEBULA dentro dela** (mesma técnica de "about:blank cloaking" do site original) — a barra do navegador **permanece `about:blank`**, nunca uma URL com sobras
-2. A janela mostra o jogo **em iframe**, servido **do próprio site** (pasta `games/`, domínio GitHub Pages liberado na escola) — o emulador e as ROMs ainda vêm dos CDNs públicos
-   - **GN-Math v1**: `raw.esm.sh` (repo `Why2ITry/gn-math-links-2-1`)
-   - **GN-Math 2.0 / DuckMath**: npm/esm.sh/p5js (com espelhos)
-   - **Demais jogos**: abrem no site original (WebSight via Google Apps Script)
-3. Se o espelho principal falhar, a janela **troca automaticamente** para o alternativo (jsDelivr); o botão “Espelho” troca manualmente
-4. O botão “NEBULA” na barra leva de volta para o site; `Esc` fecha a janela (antes de clicar dentro do jogo)
+## Deploying to GitHub Pages
 
-## Os 5 links
+1. Push the repository to GitHub with `index.html` at the repository root.
+2. In **Settings → Pages**, set the source to **GitHub Actions** (using `.github/workflows/deploy.yml`) or **Deploy from a branch** (`main`, `/ (root)`).
+3. No build step, bundler, or backend environment variables are required.
 
-| # | `id`        | Status  |
-|---|-------------|---------|
-| 1 | `HVLL6YBBC5` | ✅ ativo |
-| 2 | `V9KM79NFHC` | ✅ ativo |
-| 3 | `J4JXSS9W3N` | ❌ offline (404) |
-| 4 | `GEMXRNAA6W` | ✅ ativo |
-| 5 | `HUZSGDFGGP` | ✅ ativo |
+## Adjusting Pacing Timings
 
-Todos apontam para o mesmo Apps Script:
-`https://script.google.com/macros/s/AKfycbw3KzPix7iLtyJFB7eVqm2NCWhRoqSl0G38p7YeJm6KEHlETcuc-8jVnom69pUcwQUk/exec?id=…`
+All timing thresholds are centralized in the exported `PACING` object at the top of `main.js`:
 
-## Deploy
+- `phantomLogStartSec` — Seconds elapsed before unregistered phantom entries begin appearing in the audit log (default `210`).
+- `phantomLogMinIntervalSec` / `phantomLogMaxIntervalSec` — Random cadence (`60–120s`) for unregistered audit entries.
+- `whisperMinIntervalSec` / `whisperMaxIntervalSec` — Cadence (`8–20s`) for positional ambient whispers after Set Piece 1 Loop 3.
+- `rearrangingSwapFrames` — Hidden frames required before hidden chairs swap in Set Piece 2 (`120` = 2s at 60fps).
+- `rearrangingClickMinSec` / `rearrangingClickMaxSec` & `rearrangingFootstepMinSec` / `rearrangingFootstepMaxSec` — Audio cue intervals in Set Piece 2.
+- `mirrorDelayFrames` — Ring buffer length for Set Piece 3 (`120` = 2s delay).
+- `mirrorSilenceCutSec` / `mirrorSilenceDurationMs` — When and how long audio drops in Set Piece 3 (`6.0s`, `2000ms`).
+- `flashlightDimMs` / `flashlightRestoreMs` — Tween durations in Set Piece 4 (`800ms` dim, `1200ms` restore).
 
-Workflow `.github/workflows/deploy.yml` (template oficial do GitHub Pages) — publica a cada push na `main`.
+## Adding New Set Pieces
 
-## Créditos
-
-Jogos e capas hospedados por **P2P (WebSight/LinkDuper)**, pelos repositórios públicos do `Onex558`, pelo `classroomduck` (npm, DuckMath), `Why2ITry/gn-math-links-2-1` (GN-Math) e `getmantle.pages.dev` (Mantle Launcher). NEBULA é apenas a "casa" bonita onde tudo vive.
-
-Feito para a escola ✦ 2026
+1. Add a scene builder function `createYourSetPieceScene()` in `scenes.js` returning `{ id, sectorLabel, reverbEnv, root, colliders, bounds, spawn, spawnYaw, exitDoor, ... }`.
+2. Build room walls using `createConcreteWallPanel` or `createWallWithDoorway` so the 20% scanline overlay and concrete textures stay consistent.
+3. Register the new `sceneId` in `ConsentLoopGame.loadScene(sceneId)` and add a per-frame `updateYourSetPiece(dt)` branch in `ConsentLoopGame._loop()` in `main.js`.
+4. Wire the previous scene's exit threshold to `this.loadScene('yourSetPiece')` and point your scene's exit threshold to the next scene.
