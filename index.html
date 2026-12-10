@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Consent Loop — Protocol 7 Consolidation Console</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Initial Operator Calibration Overlay -->
+  <div id="init-screen" class="init-screen">
+    <div class="init-card">
+      <div class="init-badge">PROTOCOL 7 · SECTOR 3 · CONSOLIDATION UNIT</div>
+      <h1>The Consent Loop</h1>
+      <p class="init-subtitle">
+        Routine memory consolidation console. Review fragmented audio logs, spatial scans,
+        and metadata records. Confirm operator credentials to initialize workstation.
+      </p>
+      <form id="init-form" class="init-form" autocomplete="off">
+        <label for="operator-name-input">OPERATOR IDENTIFIER</label>
+        <input
+          id="operator-name-input"
+          type="text"
+          maxlength="24"
+          placeholder="Enter operator name"
+          required
+        >
+        <button id="init-submit-btn" type="submit">INITIALIZE SESSION</button>
+      </form>
+      <div class="init-controls">
+        <span><strong>WASD / Arrows</strong> Move</span>
+        <span><strong>Mouse</strong> Look (Click viewport)</span>
+        <span><strong>E</strong> Interact / Doors</span>
+        <span><strong>T / Esc</strong> Terminal &amp; Consent UI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main HUD Overlay -->
+  <div id="hud" class="hud hidden">
+    <div id="session-status" class="session-status">
+      <span id="status-sector">SECTOR 3 · WORKSTATION</span>
+      <span id="status-lock-hint">Click viewport to look · Press [T] or [Esc] for terminal</span>
+    </div>
+
+    <!-- Audit Log Panel (Top-Right, 260px wide, 30% height) -->
+    <aside id="audit-panel" class="audit-panel" aria-label="Audit Log">
+      <div class="audit-header">AUDIT LOG · PROTOCOL_7</div>
+      <div id="audit-log-entries" class="audit-entries"></div>
+    </aside>
+
+    <!-- Center Crosshair & Interaction Prompt -->
+    <div id="crosshair" class="crosshair"></div>
+    <div id="interact-hint" class="interact-hint hidden"></div>
+
+    <!-- Centered Consent Button -->
+    <div id="consent-overlay" class="consent-overlay hidden">
+      <button id="consent-btn" class="consent-btn" type="button">AUTHORIZE</button>
+    </div>
+
+    <!-- Terminal Panel (Bottom-Left, 380px wide, 40% height) -->
+    <section id="terminal-panel" class="terminal-panel" aria-label="Operator Terminal">
+      <div class="terminal-header">
+        <span>CONSOLIDATION TERMINAL v7.3</span>
+        <span id="terminal-state-badge">ACTIVE</span>
+      </div>
+      <div id="terminal-log" class="terminal-log"></div>
+      <form id="terminal-form" class="terminal-form" autocomplete="off">
+        <span class="terminal-prompt">&gt;</span>
+        <input
+          id="terminal-input"
+          type="text"
+          spellcheck="false"
+          placeholder="enter command (clean, open, skip, help)..."
+        >
+      </form>
+    </section>
+
+    <!-- Progress Bar (Bottom-Center, 300px wide, 8px tall) -->
+    <div id="progress-container" class="progress-container">
+      <div id="progress-label" class="progress-label">MEMORY CONSOLIDATION: 0%</div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Handoff Screen (.docx render style) -->
+  <div id="handoff-screen" class="handoff-screen hidden" role="dialog" aria-modal="true">
+    <div class="docx-toolbar">
+      <span>handoff_0x7F3A_final.docx — Read-Only View</span>
+      <span>ARCHIVAL RECORD</span>
+    </div>
+    <div class="docx-viewport">
+      <article class="docx-page">
+        <header class="docx-header">
+          <div class="docx-meta-line">PROTOCOL 7 · SECTOR 3 · AUTOMATED CONSOLIDATION SERVICE</div>
+          <h1>MEMORY CONSOLIDATION — HANDOFF DOCUMENT</h1>
+          <hr>
+        </header>
+        <pre id="handoff-body" class="docx-body"></pre>
+        <footer class="docx-footer">
+          <button id="close-session-btn" class="close-session-btn" type="button">Close Session</button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
